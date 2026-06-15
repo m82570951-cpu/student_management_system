@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management System</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-seal">SMS</span>
+      <div class="brand-text">
+        <h1>Student Management System</h1>
+        <p class="tagline">Admission Register &middot; Roll-wise Student Records</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="stats">
+      <div class="stat-card">
+        <span class="stat-value" id="statTotal">0</span>
+        <span class="stat-label">Total Students</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="statCourses">0</span>
+        <span class="stat-label">Courses</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="statSemester">0</span>
+        <span class="stat-label">Avg. Semester</span>
+      </div>
+    </section>
+
+    <section class="panels">
+
+      <div class="panel form-panel">
+        <h2 id="formTitle">New Student</h2>
+
+        <form id="studentForm" novalidate>
+          <input type="hidden" id="studentId" />
+
+          <div class="form-row">
+            <label for="rollNumber">Roll Number *</label>
+            <input type="text" id="rollNumber" placeholder="e.g. 000" required />
+          </div>
+
+          <div class="form-row">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" placeholder="e.g. name" required />
+          </div>
+
+          <div class="form-row form-row-split">
+            <div>
+              <label for="course">Course</label>
+              <input type="text" id="course" placeholder="e.g. ...." />
+            </div>
+            <div>
+              <label for="semester">Semester</label>
+              <input type="number" id="semester" min="1" max="8" placeholder="1-8" />
+            </div>
+          </div>
+
+          <div class="form-row form-row-split">
+            <div>
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="student@email.com" />
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" placeholder="0000000000" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" />
+          </div>
+
+          <div class="form-row">
+            <label for="address">Address</label>
+            <textarea id="address" rows="2" placeholder="Address likhein..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submitBtn">Save Student</button>
+            <button type="button" class="btn btn-ghost" id="cancelBtn" hidden>Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel table-panel">
+        <div class="table-header">
+          <h2>Student Register</h2>
+          <div class="search-box">
+            <input type="search" id="searchInput" placeholder="Naam, roll no ya course se search karein..." />
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Sem</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th class="th-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentsBody"></tbody>
+          </table>
+
+          <p class="empty-state" id="emptyState" hidden>
+            Koi record nahi mila. Naya student form se add karein.
+          </p>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
